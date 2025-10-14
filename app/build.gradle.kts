@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.mehboob.blackjack"
+    namespace = "com.ricky.nov.project.game"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.mehboob.blackjack"
+        applicationId = "com.ricky.nov.project.game"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -42,6 +42,12 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    
+    // ViewModel and LiveData for MVVM
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
+    implementation("androidx.activity:activity-ktx:1.8.1")
+    
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

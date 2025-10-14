@@ -7,185 +7,300 @@
     android:background="#1a3a52"
     tools:context=".GameActivity">
 
-    <!-- Points Display -->
+    <!-- Balance Display -->
     <TextView
-        android:id="@+id/tvPoints"
+        android:id="@+id/tvBalance"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFF"
-        android:text="Point 500"
+        android:text="Points: 1000"
         android:textSize="24sp"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:textColor="@color/white"
         android:textStyle="bold"
-        android:fontFamily="sans-serif-condensed"
+        android:fontFamily="@font/bebas_neue"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_margin="20dp"/>
+        android:layout_margin="16dp"/>
 
     <!-- Bet Display -->
     <TextView
         android:id="@+id/tvBet"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="Bet: 10"
         android:textColor="#FFFFFF"
-        android:text="Bet 500"
-        android:textSize="24sp"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:fontFamily="sans-serif-condensed"
-        app:layout_constraintTop_toBottomOf="@id/tvPoints"
-        app:layout_constraintStart_toStartOf="parent"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="8dp"/>
-
-    <!-- Ribbon Banner Background -->
-    <ImageView
-        android:id="@+id/ribbonBanner"
-        android:layout_width="0dp"
-        android:layout_height="80dp"
-        android:src="@drawable/ribbon_banner"
-        android:scaleType="fitXY"
-        app:layout_constraintTop_toBottomOf="@id/tvBet"
-        app:layout_constraintStart_toStartOf="parent"
+        android:fontFamily="@font/bebas_neue"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp"
-        android:layout_marginHorizontal="32dp"/>
+        android:layout_margin="16dp"/>
 
-    <!-- Dealer Label on Ribbon -->
+    <!-- Dealer Section -->
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="300dp"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ribbon"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Dealer Total -->
+
+    <!-- Dealer Cards -->
     <TextView
-        android:id="@+id/labelDealer"
+        android:id="@+id/tvDealerTotal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:text="Dealer: ?"
         android:textColor="#FFFFFF"
-        android:text="★ RICKY NIGHT ★"
+        android:textSize="18sp"
         android:textStyle="bold"
-        android:textSize="28sp"
-        android:fontFamily="sans-serif-black"
-        android:letterSpacing="0.05"
-        app:layout_constraintTop_toTopOf="@id/ribbonBanner"
-        app:layout_constraintBottom_toBottomOf="@id/ribbonBanner"
-        app:layout_constraintStart_toStartOf="@id/ribbonBanner"
-        app:layout_constraintEnd_toEndOf="@id/ribbonBanner"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.507"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView" />
 
-    <!-- Dealer Cards Container -->
     <HorizontalScrollView
         android:id="@+id/scrollDealer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/ribbonBanner"
+        app:layout_constraintTop_toBottomOf="@id/tvDealerTotal"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
         android:scrollbars="none">
+        
         <LinearLayout
             android:id="@+id/llDealerCards"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center"/>
+            android:gravity="center"
+            android:padding="8dp"/>
     </HorizontalScrollView>
 
-    <!-- Status Message -->
+    <!-- Message Display -->
     <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="wrap_content"
+        android:id="@+id/tvMessage"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFF"
-        android:text="You lost"
-        android:textSize="28sp"
+        android:text=""
+        android:textColor="@color/white"
+        android:textSize="24sp"
         android:textStyle="bold"
-        android:fontFamily="serif"
-        android:layout_marginTop="24dp"
+        android:fontFamily="@font/bebas_neue"
+        android:gravity="center"
+        android:shadowColor="#000000"
+        android:shadowDx="3"
+        android:shadowDy="3"
+        android:shadowRadius="5"
+        android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/scrollDealer"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"
+        android:layout_marginHorizontal="16dp"/>
 
-    <!-- Player Label (Hidden in design, but keeping for functionality) -->
+    <!-- Player Section -->
     <TextView
         android:id="@+id/labelPlayer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="★ YOU ★"
         android:textColor="#FFFFFF"
-        android:text=""
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/tvStatus"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:fontFamily="serif"
+        android:shadowColor="#000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        app:layout_constraintBottom_toTopOf="@id/tvPlayerTotal"
         app:layout_constraintStart_toStartOf="parent"
-        android:layout_margin="16dp"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="8dp"/>
 
-    <!-- Player Cards Container -->
+    <!-- Player Total -->
+    <TextView
+        android:id="@+id/tvPlayerTotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Player: 0"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace"
+        app:layout_constraintBottom_toTopOf="@id/scrollPlayer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- Player Cards -->
     <HorizontalScrollView
         android:id="@+id/scrollPlayer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/tvStatus"
+        app:layout_constraintBottom_toTopOf="@id/actionsLayout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="24dp"
         android:scrollbars="none">
+        
         <LinearLayout
             android:id="@+id/llPlayerCards"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center"/>
+            android:gravity="center"
+            android:padding="8dp"/>
     </HorizontalScrollView>
 
-    <!-- Action Buttons -->
+    <!-- Actions Layout -->
     <LinearLayout
-        android:id="@+id/buttonsRow"
+        android:id="@+id/actionsLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/scrollPlayer"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/bettingLayout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:gravity="center"
-        android:layout_margin="32dp">
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp">
 
-        <Button
-            android:id="@+id/btnHit"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_weight="1"
-            android:textColor="#FFFFFF"
-            android:text="Hit"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:fontFamily="serif"
-            android:background="@drawable/btn_pink_rounded"/>
+        <!-- Hit and Stand Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
 
-        <Space
-            android:layout_width="24dp"
-            android:layout_height="wrap_content"/>
+            <ImageButton
+                android:id="@+id/btnHit"
+                android:layout_width="0dp"
+                android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="HIT"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:background="@drawable/hit"
+                android:fontFamily="serif"
+                android:textColor="#FFFFFF"
+                android:layout_marginEnd="8dp"/>
 
-        <Button
-            android:id="@+id/btnStand"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_weight="1"
-            android:textColor="#FFFFFF"
-            android:text="Stand"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:fontFamily="serif"
-            android:background="@drawable/btn_pink_rounded"/>
+            <ImageButton
+                android:id="@+id/btnStand"
+                android:layout_width="0dp"
+                android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="STAND"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="serif"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/stand"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <!-- Double and Split Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="12dp">
+
+            <Button
+                android:id="@+id/btnDouble"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="DOUBLE DOWN"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:fontFamily="serif"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#FF8C00"
+                android:layout_marginEnd="8dp"
+                android:visibility="gone"/>
+
+            <Button
+                android:id="@+id/btnSplit"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:text="SPLIT"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:fontFamily="serif"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#9932CC"
+                android:layout_marginStart="8dp"
+                android:visibility="gone"/>
+        </LinearLayout>
     </LinearLayout>
 
-    <!-- New Round Button -->
-    <Button
-        android:id="@+id/btnNewRound"
+    <!-- Betting Layout -->
+    <LinearLayout
+        android:id="@+id/bettingLayout"
         android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:text="New Round"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:fontFamily="serif"
-        android:textColor="#FFFFFF"
-        android:background="@drawable/btn_pink_rounded"
-        app:layout_constraintTop_toBottomOf="@id/buttonsRow"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#1a3a52"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="16dp"/>
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Bet Amount Label -->
+        <TextView
+            android:id="@+id/tvBetAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="100"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/bebas_neue"
+            android:layout_gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Bet Slider -->
+        <SeekBar
+            android:id="@+id/betSeekBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:min="100"
+            android:max="500"
+            android:progress="100"
+            android:progressTint="#8C1529"
+            android:thumbTint="#8C1529"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Deal Button -->
+        <Button
+            android:id="@+id/btnDeal"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="DEAL"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:textColor="@color/white"
+            android:backgroundTint="#8C1529"/>
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
